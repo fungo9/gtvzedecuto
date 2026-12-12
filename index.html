@@ -20,7 +20,21 @@
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-drag: none;
         }
+
+        :root {
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        button {
+            -webkit-appearance: none;
+            appearance: none;
+            outline: none;
+            touch-action: manipulation;
+        }
+        button:focus, button:focus-visible { outline: none; }
 
         html {
             background-color: #000000 !important;
@@ -31,17 +45,26 @@
             min-height: 100vh;
             min-height: -webkit-fill-available;
             overflow-x: hidden;
-            background-color: #000000;
-            background: linear-gradient(-45deg, #000000, #03170c, #000804, #052614, #020e07, #000000);
-            background-size: 400% 400%;
-            animation: gradientBg 10s ease infinite;
             color: #e0e0e0;
         }
 
+        body::before {
+            content: "";
+            position: fixed;
+            top: -25%;
+            left: -50%;
+            width: 200%;
+            height: 150%;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(-45deg, #000000, #03170c, #000804, #052614, #020e07, #000000);
+            will-change: transform;
+            animation: gradientBg 14s ease-in-out infinite alternate;
+        }
+
         @keyframes gradientBg {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(25%, 0, 0); }
         }
 
         ::-webkit-scrollbar { width: 16px; }
@@ -88,29 +111,15 @@
         }
 
         @keyframes gtvzSpecialAnim {
-            0% {
-                transform: scale(1) rotate(0deg);
-                text-shadow: 0 0 10px rgba(34, 197, 94, 0.3), 0 0 20px rgba(34, 197, 94, 0.1);
-            }
-            25% {
-                transform: scale(1.08) rotate(4deg);
-                text-shadow: 0 0 25px rgba(34, 197, 94, 0.8), 0 0 45px rgba(34, 197, 94, 0.5);
-            }
-            50% {
-                transform: scale(1.12) rotate(0deg);
-                text-shadow: 0 0 35px rgba(34, 197, 94, 1), 0 0 60px rgba(34, 197, 94, 0.7);
-            }
-            75% {
-                transform: scale(1.08) rotate(-4deg);
-                text-shadow: 0 0 25px rgba(34, 197, 94, 0.8), 0 0 45px rgba(34, 197, 94, 0.5);
-            }
-            100% {
-                transform: scale(1) rotate(0deg);
-                text-shadow: 0 0 10px rgba(34, 197, 94, 0.3), 0 0 20px rgba(34, 197, 94, 0.1);
-            }
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.06) rotate(3deg); }
+            50% { transform: scale(1.1) rotate(0deg); }
+            75% { transform: scale(1.06) rotate(-3deg); }
         }
 
         .header h2 {
+            text-shadow: 0 0 18px rgba(34, 197, 94, 0.55), 0 0 36px rgba(34, 197, 94, 0.25);
+            will-change: transform;
             font-size: 32px;
             font-weight: 700;
             line-height: 38px;
@@ -145,7 +154,11 @@
             white-space: nowrap;
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+            touch-action: pan-x;
         }
+        .tabs-menu::-webkit-scrollbar { display: none; }
         .tab-btn {
             font-size: 13px;
             font-weight: 500;
@@ -153,14 +166,25 @@
             border-radius: 40px;
             cursor: pointer;
             color: rgba(250, 250, 250, 0.5);
-            transition: 0.2s;
+            border: 1px solid transparent;
+            transition: color 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.2s var(--ease);
             background: transparent;
             -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            outline: none;
             flex-shrink: 0;
         }
-        .tab-btn:hover {
-            color: rgba(250, 250, 250, 0.8);
-            background: rgba(15, 81, 40, 0.2);
+        .tab-btn:active { transform: scale(0.95); }
+        @media (hover: hover) and (pointer: fine) {
+            .tab-btn:not(.active):hover {
+                color: rgba(250, 250, 250, 0.8);
+                background: rgba(15, 81, 40, 0.2);
+            }
+        }
+        .tab-btn:not(.active):focus,
+        .tab-btn:not(.active):active {
+            background: transparent;
+            color: rgba(250, 250, 250, 0.5);
         }
         .tab-btn.active {
             color: #22c55e;
@@ -173,24 +197,23 @@
             flex-direction: column;
             gap: 16px;
             margin-bottom: 30px;
-            transition: transform 0.25s ease, opacity 0.25s ease;
         }
 
         .slide-in-right {
-            animation: slideInRight 0.25s forwards;
+            animation: slideInRight 0.32s var(--ease) both;
         }
         .slide-in-left {
-            animation: slideInLeft 0.25s forwards;
+            animation: slideInLeft 0.32s var(--ease) both;
         }
 
         @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(30px); }
-            to { opacity: 1; transform: translateX(0); }
+            from { opacity: 0; transform: translate3d(24px, 0, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
         @keyframes slideInLeft {
-            from { opacity: 0; transform: translateX(-30px); }
-            to { opacity: 1; transform: translateX(0); }
+            from { opacity: 0; transform: translate3d(-24px, 0, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
         .hidden {
@@ -202,31 +225,16 @@
             background-blend-mode: multiply;
             border-top: 1px solid rgba(21, 128, 61, 0.3);
             border-left: 1px solid rgba(21, 128, 61, 0.3);
-            transition: 0.2s;
             opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.4s ease forwards;
+            animation: fadeInUp 0.45s var(--ease) forwards;
+            animation-delay: calc(min(var(--i, 0), 8) * 45ms);
         }
         
         @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translate3d(0, 16px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         
-        .download-card:nth-child(1) { animation-delay: 0.05s; }
-        .download-card:nth-child(2) { animation-delay: 0.10s; }
-        .download-card:nth-child(3) { animation-delay: 0.15s; }
-        .download-card:nth-child(4) { animation-delay: 0.20s; }
-        .download-card:nth-child(5) { animation-delay: 0.25s; }
-        .download-card:nth-child(6) { animation-delay: 0.30s; }
-        .download-card:nth-child(7) { animation-delay: 0.35s; }
-        .download-card:nth-child(8) { animation-delay: 0.40s; }
-        .download-card:nth-child(9) { animation-delay: 0.45s; }
-        .download-card:nth-child(10) { animation-delay: 0.50s; }
-        .download-card:nth-child(11) { animation-delay: 0.55s; }
-        .download-card:nth-child(12) { animation-delay: 0.60s; }
         
         .card-body {
             flex-grow: 1;
@@ -239,7 +247,6 @@
             border-bottom: 1px solid rgba(0, 0, 0, 0.8);
             border-right: 1px solid rgba(15, 81, 40, 0.2);
             background: linear-gradient(135deg, rgba(5, 38, 20, 0.6) 0%, rgba(0, 0, 0, 0.9) 100%);
-            backdrop-filter: blur(8px);
         }
         .card-info {
             gap: 4px;
@@ -279,7 +286,7 @@
             padding: 10px 20px;
             border-radius: 40px;
             cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
             color: #ffffff;
             font-weight: 600;
             font-size: 14px;
@@ -298,7 +305,7 @@
         .download-btn.pressed {
             transform: scale(0.92) !important;
             box-shadow: none !important;
-            transition: transform 0.05s ease !important;
+            transition: transform 0.08s ease-out !important;
         }
         .download-btn svg {
             width: 18px;
@@ -349,8 +356,8 @@
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
-            animation: pulseGlow 2s infinite ease-in-out;
-            transition: transform 0.15s ease;
+            position: relative;
+            transition: transform 0.2s var(--ease);
             outline: none;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
@@ -359,22 +366,23 @@
         .giant-download-btn.pressed {
             transform: scale(0.92) !important;
             box-shadow: none !important;
-            transition: transform 0.05s ease !important;
+            transition: transform 0.08s ease-out !important;
         }
 
         @keyframes pulseGlow {
-            0% {
-                transform: scale(1);
-                box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
-            }
-            50% {
-                transform: scale(1.03);
-                box-shadow: 0 0 30px rgba(34, 197, 94, 0.7);
-            }
-            100% {
-                transform: scale(1);
-                box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
-            }
+            from { opacity: 0.35; }
+            to { opacity: 1; }
+        }
+
+        .giant-download-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.7);
+            pointer-events: none;
+            will-change: opacity;
+            animation: pulseGlow 1.6s ease-in-out infinite alternate;
         }
 
         .giant-download-btn svg {
@@ -488,14 +496,16 @@
             padding: 8px 18px;
             border-radius: 40px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
             border: 1px solid rgba(22, 163, 74, 0.4);
             flex: 1 1 180px;
             max-width: 220px;
         }
-        .profile-social-link:hover {
-            background: rgba(21, 128, 61, 0.3);
-            transform: scale(1.05);
+        @media (hover: hover) and (pointer: fine) {
+            .profile-social-link:hover {
+                background: rgba(21, 128, 61, 0.3);
+                transform: scale(1.05);
+            }
         }
         .profile-social-icon {
             width: 18px;
@@ -646,7 +656,6 @@
             flex-direction: row;
             padding: 0 20px calc(12px + env(safe-area-inset-bottom));
             transform: translateX(-50%);
-            backdrop-filter: blur(12px);
             border-top: 1px solid rgba(21, 128, 61, 0.3);
             justify-content: space-around;
             background-color: #000000;
@@ -660,12 +669,13 @@
             opacity: 0.5;
             color: #FAFAFA;
             position: relative;
-            transition: 0.2s;
+            transition: opacity 0.25s var(--ease), color 0.25s var(--ease), transform 0.2s var(--ease);
             padding: 0 15px 4px;
             -webkit-tap-highlight-color: transparent;
         }
-        .nav-item:hover {
-            opacity: 0.8;
+        .nav-item:active { transform: scale(0.92); }
+        @media (hover: hover) and (pointer: fine) {
+            .nav-item:hover { opacity: 0.8; }
         }
         .nav-item.active {
             opacity: 1;
@@ -706,6 +716,14 @@
             .converter-warning { font-size: 12px; }
             .tutorial-box { padding: 16px; }
             .tutorial-step { font-size: 11px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -852,15 +870,6 @@ const executoresConfig = {
             { nome: "ROBLOX ULTRA LITE 32BITS⚪", link: "https://www.mediafire.com/file/7jdbemeycvd6ejc/%25E2%2598%25A2%25EF%25B8%258FROBLOX_ULTRA_LITE_32BITS%25E2%2598%25A2%25EF%25B8%258F.apk/file" },
             { nome: "ROBLOX SEMI LITE X86_64BITS🟠", link: "https://www.mediafire.com/file/nuwhp7wkz4jdu1b/%25E2%2598%25A2%25EF%25B8%258FROBLOX_LITE_X86_64%25E2%2598%25A2%25EF%25B8%258F.apk/file" },
             { nome: "RBXL RIOPLAY ULTRA LITE 32BITS🟢", link: "https://www.mediafire.com/file/6emwelwd7su19ar/RBXL_RIOPLAY_GTVZ_MODDED.apk/file" }
-        ]
-    },
-    tab5vng: {
-        titulo: "ROBLOX LITE VNG",
-        itens: [
-            { nome: "ROBLOX VNG SEMI LITE 32BITS⚪", link: "https://www.mediafire.com/file/s8czvymd462ior1/%25F0%259F%2587%25A7%25F0%259F%2587%25B7ROBLOX_VNG-BR_SEMI_LITE_32BITS%25F0%259F%2587%25BB%25F0%259F%2587%25B3.apk/file" },
-            { nome: "ROBLOX VNG SEMI LITE 64BIT⚪", link: "https://www.mediafire.com/file/g2lfih9f4vzqpsi/%25F0%259F%2587%25A7%25F0%259F%2587%25B7ROBLOX_VNG-BR_SEMI_LITE_64BITS%25F0%259F%2587%25BB%25F0%259F%2587%25B3.apk/file" },
-            { nome: "ROBLOX VNG LITE 64BITS⚪", link: "https://www.mediafire.com/file/nbp4y2hkghn39gj/%25F0%259F%2587%25A7%25F0%259F%2587%25B7ROBLOX_VNG-BR_LITE_64BITS%25F0%259F%2587%25BB%25F0%259F%2587%25B3.apk/file" },
-            { nome: "ROBLOX VNG ULTRA LITE 32BITS⚪", link: "https://www.mediafire.com/file/07lchpcenredx7b/🇧🇷ROBLOX+VNG-BR+ULTRA+LITE+32BITS🇻🇳.apk/file" }
         ]
     },
     tab8: {
@@ -1030,10 +1039,6 @@ function renderizarConteudo() {
     const tab5 = tabContents['tab5'];
     if (tab5) {
         executoresConfig.tab5.itens.forEach(item => tab5.appendChild(criarCard(executoresConfig.tab5.titulo, item)));
-        const divider = document.createElement('div');
-        divider.style.cssText = 'width:100%;height:2px;background:linear-gradient(90deg,transparent,#15803d,#16a34a,#15803d,transparent);margin:20px 0;border-radius:2px;';
-        tab5.appendChild(divider);
-        executoresConfig.tab5vng.itens.forEach(item => tab5.appendChild(criarCard(executoresConfig.tab5vng.titulo, item)));
     }
 
     const abasSimples = ['tab1', 'tab3', 'tab6', 'tab7', 'tab8'];
@@ -1091,9 +1096,9 @@ function switchTab(activeTabId, direction = 'none') {
         const cards = activeEl.querySelectorAll('.download-card');
         cards.forEach((card, index) => {
             card.style.animation = 'none';
+            card.style.setProperty('--i', index);
             card.offsetHeight;
-            card.style.animation = `fadeInUp 0.4s ease forwards`;
-            card.style.animationDelay = `${0.05 + index * 0.05}s`;
+            card.style.animation = '';
         });
     }
 
@@ -1109,7 +1114,7 @@ function switchTab(activeTabId, direction = 'none') {
 
     setTimeout(() => {
         isTransitioning = false;
-    }, 350);
+    }, 220);
 }
 
 function showProfile() {
@@ -1191,6 +1196,17 @@ navPerfil.addEventListener('click', function() {
     this.querySelector('.nav-indicator').style.display = 'block';
     showProfile();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Bloqueia o menu/círculo de segurar (long-press) nas abas, botões e navegação
+document.addEventListener('contextmenu', e => {
+    if (e.target.closest('.tab-btn, .tabs-menu, .nav-item, .download-btn, .giant-download-btn, .download-card')) {
+        e.preventDefault();
+    }
+});
+document.querySelectorAll('.tab-btn, .nav-item').forEach(el => {
+    el.addEventListener('selectstart', e => e.preventDefault());
+    el.setAttribute('draggable', 'false');
 });
 
 let touchStartX = 0;

@@ -108,6 +108,8 @@
             flex-direction: column;
             margin-bottom: 24px;
             position: relative;
+            padding-right: 104px;
+            padding-left: 104px;
         }
 
         @keyframes gtvzSpecialAnim {
@@ -131,17 +133,167 @@
             transform-origin: center center;
         }
         .header h2 span { font-weight: 600; color: #15803d; }
-        
-        .avatar {
+
+        .header-right {
             position: absolute;
             right: 0;
             top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
             width: 50px;
             height: 50px;
             border-radius: 50%;
             background: url('https://i.postimg.cc/Y2WnL1m6/file-000000002b28720e841d300bdbfe0f7e.png') 0% 0% / cover;
             border: 2px solid #0f5128;
             pointer-events: none;
+            flex-shrink: 0;
+        }
+
+        .drawer-toggle-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #22c55e;
+            background: rgba(5, 38, 20, 0.75);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            box-shadow: 0 0 16px rgba(21, 128, 61, 0.25);
+            transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+            flex-shrink: 0;
+        }
+        .drawer-toggle-btn:active { transform: scale(0.92); }
+        @media (hover: hover) and (pointer: fine) {
+            .drawer-toggle-btn:hover {
+                background: rgba(21, 128, 61, 0.35);
+                border-color: #4ade80;
+            }
+        }
+
+        /* Menu Lateral Direito (Drawer) */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 390;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s var(--ease);
+        }
+        .drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .right-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(320px, 86vw);
+            height: 100vh;
+            height: 100dvh;
+            z-index: 400;
+            display: flex;
+            flex-direction: column;
+            padding: calc(20px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+            background: linear-gradient(165deg, rgba(5, 38, 20, 0.96) 0%, rgba(0, 0, 0, 0.98) 100%);
+            border-left: 1px solid rgba(34, 197, 94, 0.4);
+            box-shadow: -12px 0 36px rgba(0, 0, 0, 0.75);
+            transform: translate3d(100%, 0, 0);
+            transition: transform 0.32s var(--ease);
+            overflow-y: auto;
+        }
+        .right-drawer.open {
+            transform: translate3d(0, 0, 0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(34, 197, 94, 0.28);
+        }
+        .drawer-title {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #4ade80;
+        }
+        .drawer-close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FAFAFA;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+        }
+        .drawer-close-btn:active { transform: scale(0.92); }
+        @media (hover: hover) and (pointer: fine) {
+            .drawer-close-btn:hover { background: rgba(21, 128, 61, 0.3); }
+        }
+
+        .drawer-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .drawer-tab-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: rgba(250, 250, 250, 0.78);
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(21, 128, 61, 0.28);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+        }
+        .drawer-tab-btn:active { transform: scale(0.97); }
+        @media (hover: hover) and (pointer: fine) {
+            .drawer-tab-btn:not(.active):hover {
+                color: #FAFAFA;
+                background: rgba(21, 128, 61, 0.22);
+                border-color: rgba(34, 197, 94, 0.45);
+            }
+        }
+        .drawer-tab-btn.active {
+            color: #22c55e;
+            background: rgba(21, 128, 61, 0.28);
+            border-color: #22c55e;
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.2);
+        }
+        .drawer-tab-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(250, 250, 250, 0.22);
+            flex-shrink: 0;
+        }
+        .drawer-tab-btn.active .drawer-tab-dot {
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
         }
 
         .tabs-menu {
@@ -234,7 +386,6 @@
             from { opacity: 0; transform: translate3d(0, 16px, 0); }
             to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        
         
         .card-body {
             flex-grow: 1;
@@ -432,7 +583,6 @@
             flex-shrink: 0;
         }
 
-        /* Animação especial piscando/brilhando no texto */
         @keyframes textGlowAnim {
             0% {
                 color: #22c55e;
@@ -695,8 +845,10 @@
 
         @media (max-width: 600px) {
             .container { padding: 0 16px; }
-            .header h2 { font-size: 22px; }
+            .header { padding-left: 0; padding-right: 96px; align-items: flex-start; }
+            .header h2 { font-size: 22px; line-height: 28px; text-align: left; }
             .avatar { width: 42px; height: 42px; }
+            .drawer-toggle-btn { width: 42px; height: 42px; border-radius: 12px; }
             .card-title { font-size: 14px; }
             .download-btn { padding: 8px 16px; font-size: 12px; }
             .nav-item p { font-size: 8px; }
@@ -732,20 +884,31 @@
     <div class="container" id="swipeContainer">
         <div class="header">
             <h2>GTVZ <span>EXECUTORES</span></h2>
-            <div class="avatar" id="headerAvatar"></div>
+            <div class="header-right">
+                <div class="avatar" id="headerAvatar"></div>
+                <button type="button" class="drawer-toggle-btn" id="openDrawerBtn" aria-label="Abrir menu lateral" aria-expanded="false" aria-controls="rightDrawer">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <div class="tabs-menu" id="tabsMenu">
             <button class="tab-btn active" data-tab="tab5">ROBLOX LITE</button>
             <button class="tab-btn" data-tab="tab8">EXECUTO LITE</button>
-            <button class="tab-btn" data-tab="tab1">EXECUTOR GTVZ</button>
+            <button class="tab-btn" data-tab="tab1">EXECUTO GTVZ</button>
             <button class="tab-btn" data-tab="tab3">ORIGINAL</button>
-            <button class="tab-btn" data-tab="tab6">EXECUTOR IPHONE</button>
-            <button class="tab-btn" data-tab="tab7">OUTROS APK</button>
+            <button class="tab-btn" data-tab="tabVng">ORIGINAL VNG</button>
+            <button class="tab-btn" data-tab="tab6">EXECUTO IPHONE</button>
+            <button class="tab-btn" data-tab="tab7">OUTROS</button>
         </div>
 
         <div id="tab1" class="content-section hidden"></div>
         <div id="tab3" class="content-section hidden"></div>
+        <div id="tabVng" class="content-section hidden"></div>
         <div id="tab5" class="content-section"></div>
         <div id="tab6" class="content-section hidden"></div>
         <div id="tab7" class="content-section hidden"></div>
@@ -757,7 +920,6 @@
                 <div class="converter-warning">
                     ⚠️ESSE ROBLOX CONVERTE CONTA DO VN PRA ROBLOX NORMAL LIBERANDO ACESSO DA SUA CONTA PRA ROBLOX NORMAL
                 </div>
-                <!-- Botão de Download Grande -->
                 <button type="button" class="giant-download-btn" id="btnDownloadConversor">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>
@@ -765,7 +927,6 @@
                     BAIXAR CONVERSOR VNG
                 </button>
 
-                <!-- Quadro de Tutorial com Texto Animado -->
                 <div class="tutorial-box">
                     <div class="tutorial-title animated-tutorial-text">TUTORIAL DE USO</div>
                     <div class="tutorial-step"><span>1.</span> INSTALAR O APK CONVERSOR</div>
@@ -836,6 +997,29 @@
         </div>
     </div>
 
+    <!-- Menu Lateral Direito -->
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+    <aside class="right-drawer" id="rightDrawer" aria-label="Menu de abas" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="drawer-title">MENU ABAS</div>
+            <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Fechar menu lateral">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <nav class="drawer-nav-list">
+            <button type="button" class="drawer-tab-btn active" data-tab="tab5">ROBLOX LITE<span class="drawer-tab-dot"></span></button>
+            <button type="button" class="drawer-tab-btn" data-tab="tab8">EXECUTO LITE<span class="drawer-tab-dot"></span></button>
+            <button type="button" class="drawer-tab-btn" data-tab="tab1">EXECUTO GTVZ<span class="drawer-tab-dot"></span></button>
+            <button type="button" class="drawer-tab-btn" data-tab="tab3">ORIGINAL<span class="drawer-tab-dot"></span></button>
+            <button type="button" class="drawer-tab-btn" data-tab="tabVng">ORIGINAL VNG<span class="drawer-tab-dot"></span></button>
+            <button type="button" class="drawer-tab-btn" data-tab="tab6">EXECUTO IPHONE<span class="drawer-tab-dot"></span></button>
+            <button type="button" class="drawer-tab-btn" data-tab="tab7">OUTROS<span class="drawer-tab-dot"></span></button>
+        </nav>
+    </aside>
+
     <!-- Barra de Navegação Inferior -->
     <div class="bottom-nav">
         <div class="nav-item active" id="nav-home">
@@ -879,7 +1063,7 @@ const executoresConfig = {
         ]
     },
     tab1: {
-        titulo: "EXECUTOR GTVZ",
+        titulo: "EXECUTO GTVZ",
         itens: [
             { nome: "DELTA 64BITS🟢GT", link: "https://www.mediafire.com/file/g7lj1kd6gxhumxe/❄️DELTA+64BITS❄️.apk/file" }
         ]
@@ -894,8 +1078,14 @@ const executoresConfig = {
             { nome: "Z4 32BITS", link: "https://www.zzzzhub.net/download/android/preview/2.749.1427/arm32/Z4-Android-v1.0.3-2.749.1427-ARM32.apk" }
         ]
     },
+    tabVng: {
+        titulo: "ORIGINAL VNG",
+        itens: [
+            { nome: "CODEX VNG", link: "https://cdn.robloxscripts.gg/android/codex-750.vng.apk" }
+        ]
+    },
     tab6: {
-        titulo: "EXECUTOR IPHONE",
+        titulo: "EXECUTO IPHONE",
         itens: [
             { nome: "DELTA", link: "https://delta.filenetwork.vip/file/Delta-2.750.2046-02.apk" },
             { nome: "ARCEUS X", link: "https://vng.spdmteam.com/" },
@@ -903,7 +1093,7 @@ const executoresConfig = {
         ]
     },
     tab7: {
-        titulo: "OUTROS APK",
+        titulo: "OUTROS",
         itens: [
             { nome: "GERENCIADO DE ARQUIVO VIP", link: "https://www.mediafire.com/file/a7554b0m7wvnzy9/GERENCIADOR_DE_ARQUIVOS_VIP.apk/file", bio: "APK CRACKED ANÚNCIO E PREMIUM LIBERADO" },
             { nome: "EDITO VIP", link: "https://www.mediafire.com/file/rqf6d5qtnadsrja/EDITO.zip/file", bio: "VERSÃO VIP SEM ANÚNCIO BOM PRA MODIFICAÇÃO" },
@@ -913,7 +1103,7 @@ const executoresConfig = {
             { nome: "TOMATO", link: "https://www.mediafire.com/file/qxmozlp6nyi9xsi/TOMATO+VIP.apk/file", bio: "SEM ANÚNCIO APENAS ANIMES" },
             { nome: "CINEGATO VIP", link: "https://www.mediafire.com/file/imqsfk1oictnh0a/CINEGATO+VIP.apk/file", bio: "SEM ANÚNCIO PREMIUM LIBERADO NAO PRECISA DE CONTA CONTEÚDO GRÁTIS VÁRIOS CANAIS DE TV SERIE FILME ANIME GRÁTIS SEM LIMITE" },
             { nome: "DEEPCINE", link: "https://www.mediafire.com/file/fp4uvs3afozdhnz/DEEPCINE+VIP.apk/file", bio: "SEM ANÚNCIO PREMIUM LIBERADO NAO PRECISA DE CONTA CONTEÚDO GRÁTIS SERIE FILME ANIME GRÁTIS SEM LIMITE" },
-            { nome: "BLOQUEADO DE ADS", link: "https://www.mediafire.com/file/83bv8qmkibn6qd6/BLOQUEADO+DE+ANÚNCIO.apk/file", bio: "USA VARIOS METADOS PRA BLOQUEAR ANÚNCIO DO SEU APLICATIVO E NAVEGADOR" },
+            { nome: "BLOQUEADO DE ADS", link: "https://www.mediafire.com/file/83bv8qmkibn6qd6/BLOQUEADO+DE+AN%25C3%259ANCIO.apk/file", bio: "USA VARIOS METADOS PRA BLOQUEAR ANÚNCIO DO SEU APLICATIVO E NAVEGADOR" },
             { nome: "SNAPTUBE VIP GTVZ", link: "https://www.mediafire.com/file/u5zq6w0xex13dha/SNAPTUBE+VIP.apk/file", bio: "SEM ANÚNCIO ATUALIZADO I NAO PRECISA PAGA PRA OUVI MÚSICA COM TELA DESLIGADA" }
         ]
     }
@@ -977,7 +1167,6 @@ function criarCard(titulo, item) {
     return card;
 }
 
-// Função para aplicar o comportamento personalizado sem menu de contexto no botão de download
 function configurarBotaoInterativo(btnElement, urlDestino) {
     let pressed = false;
 
@@ -1015,13 +1204,13 @@ function configurarBotaoInterativo(btnElement, urlDestino) {
     btnElement.addEventListener('mouseleave', cancel);
 }
 
-// Configura o botão de download do conversor
 configurarBotaoInterativo(document.getElementById('btnDownloadConversor'), 'https://www.mediafire.com/file/5x64sr7k2op42bx/CONVERSOR.apk/file');
 
 function renderizarConteudo() {
     const tabContents = {
         'tab1': document.getElementById('tab1'),
         'tab3': document.getElementById('tab3'),
+        'tabVng': document.getElementById('tabVng'),
         'tab5': document.getElementById('tab5'),
         'tab6': document.getElementById('tab6'),
         'tab7': document.getElementById('tab7'),
@@ -1032,12 +1221,7 @@ function renderizarConteudo() {
         if (tabContents[id]) tabContents[id].innerHTML = '';
     }
 
-    const tab5 = tabContents['tab5'];
-    if (tab5) {
-        executoresConfig.tab5.itens.forEach(item => tab5.appendChild(criarCard(executoresConfig.tab5.titulo, item)));
-    }
-
-    const abasSimples = ['tab1', 'tab3', 'tab6', 'tab7', 'tab8'];
+    const abasSimples = ['tab5', 'tab8', 'tab1', 'tab3', 'tabVng', 'tab6', 'tab7'];
     abasSimples.forEach(id => {
         if (executoresConfig[id] && tabContents[id]) {
             executoresConfig[id].itens.forEach(item => tabContents[id].appendChild(criarCard(executoresConfig[id].titulo, item)));
@@ -1046,12 +1230,14 @@ function renderizarConteudo() {
 }
 
 const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
-const tabOrder = ['tab5', 'tab8', 'tab1', 'tab3', 'tab6', 'tab7'];
+const drawerTabButtons = Array.from(document.querySelectorAll('.drawer-tab-btn'));
+const tabOrder = ['tab5', 'tab8', 'tab1', 'tab3', 'tabVng', 'tab6', 'tab7'];
 let currentTabId = 'tab5';
 
 const tabContents = {
     'tab1': document.getElementById('tab1'),
     'tab3': document.getElementById('tab3'),
+    'tabVng': document.getElementById('tabVng'),
     'tab5': document.getElementById('tab5'),
     'tab6': document.getElementById('tab6'),
     'tab7': document.getElementById('tab7'),
@@ -1065,7 +1251,53 @@ const navPerfil = document.getElementById('nav-perfil');
 const navItems = document.querySelectorAll('.nav-item');
 const tabsMenu = document.querySelector('.tabs-menu');
 
+const rightDrawer = document.getElementById('rightDrawer');
+const drawerBackdrop = document.getElementById('drawerBackdrop');
+const openDrawerBtn = document.getElementById('openDrawerBtn');
+const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+function openDrawer() {
+    rightDrawer.classList.add('open');
+    drawerBackdrop.classList.add('open');
+    rightDrawer.setAttribute('aria-hidden', 'false');
+    drawerBackdrop.setAttribute('aria-hidden', 'false');
+    openDrawerBtn.setAttribute('aria-expanded', 'true');
+}
+
+function closeDrawer() {
+    rightDrawer.classList.remove('open');
+    drawerBackdrop.classList.remove('open');
+    rightDrawer.setAttribute('aria-hidden', 'true');
+    drawerBackdrop.setAttribute('aria-hidden', 'true');
+    openDrawerBtn.setAttribute('aria-expanded', 'false');
+}
+
+openDrawerBtn.addEventListener('click', openDrawer);
+closeDrawerBtn.addEventListener('click', closeDrawer);
+drawerBackdrop.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && rightDrawer.classList.contains('open')) {
+        closeDrawer();
+    }
+});
+
 let isTransitioning = false;
+
+function syncTabButtons(activeTabId) {
+    tabButtons.forEach(btn => {
+        const isMatch = btn.getAttribute('data-tab') === activeTabId;
+        btn.classList.toggle('active', isMatch);
+        if (isMatch) {
+            setTimeout(() => {
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }, 50);
+        }
+    });
+
+    drawerTabButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === activeTabId);
+    });
+}
 
 function switchTab(activeTabId, direction = 'none') {
     if (isTransitioning) return;
@@ -1073,6 +1305,7 @@ function switchTab(activeTabId, direction = 'none') {
     
     currentTabId = activeTabId;
     profileSection.classList.add('hidden');
+    tabsMenu.style.display = 'flex';
     
     for (let id in tabContents) {
         if (tabContents[id]) {
@@ -1098,15 +1331,7 @@ function switchTab(activeTabId, direction = 'none') {
         });
     }
 
-    tabButtons.forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.getAttribute('data-tab') === activeTabId) {
-            btn.classList.add('active');
-            setTimeout(() => {
-                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-            }, 50);
-        }
-    });
+    syncTabButtons(activeTabId);
 
     setTimeout(() => {
         isTransitioning = false;
@@ -1120,22 +1345,34 @@ function showProfile() {
     tabsMenu.style.display = 'none';
     profileSection.classList.remove('hidden');
     tabButtons.forEach(btn => btn.classList.remove('active'));
+    drawerTabButtons.forEach(btn => btn.classList.remove('active'));
 }
 
 function showHome() {
     tabsMenu.style.display = 'flex';
     profileSection.classList.add('hidden');
     switchTab(currentTabId || 'tab5');
-    
-    if (tabsMenu) {
-        tabsMenu.scrollLeft = 0;
-    }
+}
 
-    const firstTabBtn = document.querySelector('.tab-btn.active');
-    if (firstTabBtn) {
-        setTimeout(() => {
-            firstTabBtn.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
-        }, 50);
+function handleTabSelection(tabId, fromDrawer = false) {
+    if (!tabId) return;
+    const oldIndex = tabOrder.indexOf(currentTabId);
+    const newIndex = tabOrder.indexOf(tabId);
+    const dir = oldIndex !== -1 && newIndex !== -1 && newIndex !== oldIndex
+        ? (newIndex > oldIndex ? 'left' : 'right')
+        : 'none';
+
+    navItems.forEach(item => {
+        item.classList.remove('active');
+        item.querySelector('.nav-indicator').style.display = 'none';
+    });
+    navHome.classList.add('active');
+    navHome.querySelector('.nav-indicator').style.display = 'block';
+
+    switchTab(tabId, dir);
+    if (fromDrawer) {
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 }
 
@@ -1143,15 +1380,14 @@ tabButtons.forEach(button => {
     button.addEventListener('click', function() {
         const tabId = this.getAttribute('data-tab');
         if (tabId && tabId !== currentTabId) {
-            const oldIndex = tabOrder.indexOf(currentTabId);
-            const newIndex = tabOrder.indexOf(tabId);
-            const dir = newIndex > oldIndex ? 'left' : 'right';
-            navHome.classList.add('active');
-            navConverter.classList.remove('active');
-            navPerfil.classList.remove('active');
-            navHome.querySelector('.nav-indicator').style.display = 'block';
-            switchTab(tabId, dir);
+            handleTabSelection(tabId, false);
         }
+    });
+});
+
+drawerTabButtons.forEach(button => {
+    button.addEventListener('click', function() {
+        handleTabSelection(this.getAttribute('data-tab'), true);
     });
 });
 
@@ -1179,6 +1415,7 @@ navConverter.addEventListener('click', function() {
     }
     tabsMenu.style.display = 'none';
     profileSection.classList.add('hidden');
+    drawerTabButtons.forEach(btn => btn.classList.remove('active'));
     tabConverter.classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -1194,13 +1431,12 @@ navPerfil.addEventListener('click', function() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Bloqueia o menu/círculo de segurar (long-press) nas abas, botões e navegação
 document.addEventListener('contextmenu', e => {
-    if (e.target.closest('.tab-btn, .tabs-menu, .nav-item, .download-btn, .giant-download-btn, .download-card')) {
+    if (e.target.closest('.tab-btn, .drawer-tab-btn, .tabs-menu, .nav-item, .download-btn, .giant-download-btn, .download-card')) {
         e.preventDefault();
     }
 });
-document.querySelectorAll('.tab-btn, .nav-item').forEach(el => {
+document.querySelectorAll('.tab-btn, .drawer-tab-btn, .nav-item').forEach(el => {
     el.addEventListener('selectstart', e => e.preventDefault());
     el.setAttribute('draggable', 'false');
 });

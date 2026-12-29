@@ -371,6 +371,13 @@
         .hidden {
             display: none !important;
         }
+
+        /* Esconde só a barra de abas (ROBLOX LITE, EXECUTO LITE...). Os botões de download continuam */
+        .tabs-menu {
+            display: none !important;
+        }
+
+
         .download-card {
             display: flex;
             border-radius: 22px;
@@ -896,6 +903,8 @@
             </div>
         </div>
 
+        <div class="divider-long"></div>
+
         <div class="tabs-menu" id="tabsMenu">
             <button class="tab-btn active" data-tab="tab5">ROBLOX LITE</button>
             <button class="tab-btn" data-tab="tab8">EXECUTO LITE</button>
@@ -912,6 +921,7 @@
         <div id="tab5" class="content-section"></div>
         <div id="tab6" class="content-section hidden"></div>
         <div id="tab7" class="content-section hidden"></div>
+        <div id="tabFreeFire" class="content-section hidden"></div>
         <div id="tab8" class="content-section hidden"></div>
         
         <!-- Seção Converte VNG -->
@@ -1016,6 +1026,9 @@
             <button type="button" class="drawer-tab-btn" data-tab="tab3">ORIGINAL<span class="drawer-tab-dot"></span></button>
             <button type="button" class="drawer-tab-btn" data-tab="tabVng">ORIGINAL VNG<span class="drawer-tab-dot"></span></button>
             <button type="button" class="drawer-tab-btn" data-tab="tab6">EXECUTO IPHONE<span class="drawer-tab-dot"></span></button>
+            <div class="divider-long"></div>
+            <button type="button" class="drawer-tab-btn" data-tab="tabFreeFire">FREE FIRE<span class="drawer-tab-dot"></span></button>
+            <div class="divider-long"></div>
             <button type="button" class="drawer-tab-btn" data-tab="tab7">OUTROS<span class="drawer-tab-dot"></span></button>
         </nav>
     </aside>
@@ -1094,6 +1107,14 @@ const executoresConfig = {
             { nome: "ARCEUS X", link: "https://vng.spdmteam.com/" },
             { nome: "Z4", link: "https://www.zzzzhub.net/downloads/ios/Z4-IOS.ipa" },
             { nome: "DELTA MAC", link: "https://delta.bz/macos.html" }
+        ]
+    },
+    tabFreeFire: {
+        titulo: "FREE FIRE",
+        itens: [
+            { nome: "FREE FIRE GLOBAL 32BITS 64BITS", link: "https://dl.cdn.freefiremobile.com/live/package/FreeFire.apk" },
+            { nome: "FREE FIRE INDIA 32BITS 64BITS", link: "https://dl-tata.freefireind.in/live/package/FreeFireIndia.apk" },
+            { nome: "FREE FIRE MAX 32BITS", link: "https://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=11647318&key=65e9f61dbb58de792467fe44dcf01ea7d31243fc" }
         ]
     },
     tab7: {
@@ -1218,14 +1239,15 @@ function renderizarConteudo() {
         'tab5': document.getElementById('tab5'),
         'tab6': document.getElementById('tab6'),
         'tab7': document.getElementById('tab7'),
-        'tab8': document.getElementById('tab8')
+        'tab8': document.getElementById('tab8'),
+        'tabFreeFire': document.getElementById('tabFreeFire')
     };
 
     for (let id in tabContents) {
         if (tabContents[id]) tabContents[id].innerHTML = '';
     }
 
-    const abasSimples = ['tab5', 'tab8', 'tab1', 'tab3', 'tabVng', 'tab6', 'tab7'];
+    const abasSimples = ['tab5', 'tab8', 'tab1', 'tab3', 'tabVng', 'tab6', 'tabFreeFire', 'tab7'];
     abasSimples.forEach(id => {
         if (executoresConfig[id] && tabContents[id]) {
             executoresConfig[id].itens.forEach(item => tabContents[id].appendChild(criarCard(executoresConfig[id].titulo, item)));
@@ -1235,7 +1257,7 @@ function renderizarConteudo() {
 
 const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
 const drawerTabButtons = Array.from(document.querySelectorAll('.drawer-tab-btn'));
-const tabOrder = ['tab5', 'tab8', 'tab1', 'tab3', 'tabVng', 'tab6', 'tab7'];
+const tabOrder = ['tab5', 'tab8', 'tab1', 'tab3', 'tabVng', 'tab6', 'tabFreeFire', 'tab7'];
 let currentTabId = 'tab5';
 
 const tabContents = {
@@ -1246,6 +1268,7 @@ const tabContents = {
     'tab6': document.getElementById('tab6'),
     'tab7': document.getElementById('tab7'),
     'tab8': document.getElementById('tab8'),
+    'tabFreeFire': document.getElementById('tabFreeFire'),
     'tabConverter': document.getElementById('tabConverter')
 };
 const profileSection = document.getElementById('profileSection');
